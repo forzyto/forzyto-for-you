@@ -2,41 +2,66 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pour toi</title>
-<meta name="claude:search" content="Une petite page surprise en français : on touche un cœur pour ouvrir une lettre manuscrite.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Outfit:wght@300;500&display=swap">
 <style>
-/* Fond presque noir, un cœur, puis une feuille de papier à lettres */
-:root{--nuit:#0c0b0d;--creme:#e9dcc3;--encre:#2b211c;--rouge:#b3263b;--ligne:rgba(92,70,45,.22);--marge:rgba(179,38,59,.45);color-scheme:dark}
+:root{--creme:#efe4cd;--encre:#2b211c;--rouge:#c22d47;color-scheme:dark}
+*{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--nuit);color:var(--creme);font:500 1.35rem/1.4 Caveat,cursive;display:flex;overflow:auto}
-main{margin:auto;width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;gap:20px;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
-#coeur{background:none;border:0;cursor:pointer;color:var(--rouge);font-size:150px;line-height:1;padding:0 20px;animation:bat 1.4s ease-in-out infinite}
-#coeur:focus-visible{outline:3px solid var(--creme);border-radius:20px}
+body{background:#0f1620;color:#f4eee6;font:300 1rem/1.5 Outfit,system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+ .halo{position:fixed;width:120vmax;height:120vmax;border-radius:50%;pointer-events:none;animation:derive 14s ease-in-out infinite alternate}
+.h1{top:-70vmax;left:-60vmax;background:radial-gradient(closest-side,rgba(52,118,122,.55),transparent)}
+.h2{bottom:-70vmax;right:-60vmax;background:radial-gradient(closest-side,rgba(196,98,74,.5),transparent);animation-delay:-7s}
+@keyframes derive{to{transform:translate(10vmax,6vmax)}}
+main{position:relative;height:100%;overflow:auto;display:flex;padding:64px 20px 24px}
+section{margin:auto;width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;animation:entre .8s ease-out}
+@keyframes entre{from{opacity:0;transform:translateY(24px)}}
+.env{position:relative;width:150px;height:100px;border-radius:8px;background:#d9b98c;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(-4deg);animation:flotte 4s ease-in-out infinite}
+.env::before{content:"";position:absolute;inset:0;border-radius:8px;background:#ecd2a8;clip-path:polygon(0 0,100% 0,50% 62%)}
+.env span{position:absolute;left:50%;top:60%;translate:-50% -50%;width:36px;height:36px;border-radius:50%;background:#a8404a;color:#f6e3c5;line-height:36px}
+@keyframes flotte{50%{transform:rotate(2deg) translateY(-8px)}}
+#date{color:#e3b98a}
+.verre{padding:36px 26px;border-radius:28px;background:rgba(20,18,22,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+h1{margin:0;font:500 2.5rem/1.05 Caveat,cursive}
+p{margin:0}
+button{font:500 1rem Outfit,system-ui,sans-serif;cursor:pointer;color:#fff;border:0}
+button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#entrer{background:linear-gradient(100deg,#b84a52,#c97a52);padding:14px 34px;border-radius:99px}
+#coeur{background:none;color:var(--rouge);font-size:140px;line-height:1;animation:bat 1.4s ease-in-out infinite;text-shadow:0 0 40px rgba(194,45,71,.6)}
 @keyframes bat{15%{transform:scale(1.12)}30%{transform:scale(1)}}
-#invite{margin:0}
-article{width:100%;box-sizing:border-box;color:var(--encre);border-radius:3px;padding:44px 22px 36px 46px;box-shadow:0 18px 40px #000,inset 0 0 50px rgba(120,86,45,.28);
-background:linear-gradient(90deg,transparent 32px,var(--marge) 32px,var(--marge) 33px,transparent 33px),var(--creme);animation:deplie .9s ease-out}
-@keyframes deplie{from{transform:translateY(30px) scaleY(.1);opacity:0}}
-#mot{margin:0;white-space:pre-line;overflow-wrap:anywhere;font-size:1.7rem;line-height:36px;background:repeating-linear-gradient(transparent 0 35px,var(--ligne) 35px 36px)}
+article{width:100%;max-height:62vh;overflow:auto;text-align:left;color:var(--encre);border-radius:4px;padding:26px 18px 24px 40px;box-shadow:0 18px 50px #000,inset 0 0 40px rgba(120,86,45,.28);
+background:linear-gradient(90deg,transparent 28px,rgba(179,38,59,.45) 28px 29px,transparent 29px),var(--creme)}
+#mot{white-space:pre-line;overflow-wrap:anywhere;font:500 1.35rem/30px Caveat,cursive;background:repeating-linear-gradient(transparent 0 29px,rgba(92,70,45,.22) 29px 30px)}
+#son,#fermer{background:rgba(255,255,255,.12);border-radius:99px;padding:8px 16px}
+#son{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:2}
 .vole{position:fixed;bottom:-40px;font-size:28px;color:var(--rouge);pointer-events:none;animation:monte 3s ease-in forwards}
 @keyframes monte{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){#coeur,article{animation:none}.vole{display:none}}
+@media (prefers-reduced-motion:reduce){#coeur,section{animation:none}.vole{display:none}.env,.halo{animation:none}}
 </style>
-
 </head>
 <body>
+<div class="halo h1"></div><div class="halo h2"></div>
+<button id="son" hidden>♪ Couper</button>
 <main>
-  <button id="coeur" aria-label="Ouvrir la lettre">♥</button>
-  <p id="invite">Touche le cœur</p>
-  <article id="carte" hidden aria-live="polite"><p id="mot"></p></article>
+  <section id="accueil" class="verre">
+    <div class="env" aria-hidden="true"><span>♥</span></div>
+    <h1>Lettre quotidienne<br>de Clem</h1>
+    <p id="date"></p>
+    <button id="entrer">Ouvrir</button>
+  </section>
+  <section id="etapeCoeur" hidden>
+    <button id="coeur" aria-label="Ouvrir la lettre">♥</button>
+    <p>Touche le cœur</p>
+  </section>
+  <section id="lettre" hidden>
+    <article><p id="mot"></p></article>
+    <button id="fermer">Refermer la lettre</button>
+  </section>
 </main>
-
 <script>
-// ===== LE MOT DU JOUR =====
-// Écris ton mot entre les deux signes `
+// ===== LE MOT DU JOUR : écris entre les deux signes ` =====
 const MOT = `Coucou,
 
 Voilà, j'ai développé un site internet pour pouvoir te parler sans t'envoyer de message (c'est pas de la triche, j'utilise seulement les règles hihi).
@@ -46,13 +71,34 @@ Je pense beaucoup à toi, mais les journées sont longues et très éprouvantes.
 Je vais mettre le site à jour pour que tu puisses y aller souvent et voir ce que j'écris hihi.
 
 En tout cas, passe une bonne nuit pour ce soir.`;
-// ==========================
-const coeur=document.getElementById("coeur"),carte=document.getElementById("carte");
-document.getElementById("mot").textContent=MOT;
-coeur.onclick=()=>{
-  coeur.hidden=true;document.getElementById("invite").hidden=true;carte.hidden=false;
-  for(let i=0;i<20;i++){const s=document.createElement("span");s.className="vole";s.textContent="♥";s.style.left=Math.random()*92+"vw";s.style.animationDelay=Math.random()+"s";document.body.append(s);setTimeout(()=>s.remove(),4500)}
-};
+// ==========================================================
+const $=id=>document.getElementById(id);
+$("mot").textContent=MOT;
+$("date").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+function voir(id){["accueil","etapeCoeur","lettre"].forEach(s=>$(s).hidden=s!==id)}
+
+// Musique douce façon lo-fi, fabriquée par le navigateur
+let audio,volume,bruit,pas=0,prochain=0,coupe=false;
+const accords=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]];
+const air=[0,0,76,0,0,72,0,0,74,0,0,0,71,0,69,0];
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function note(m,t,d,v,type){const o=audio.createOscillator(),g=audio.createGain(),f=audio.createBiquadFilter();o.type=type||"triangle";o.frequency.value=hz(m);o.detune.value=Math.random()*8-4;f.type="lowpass";f.frequency.value=1400;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(f).connect(g).connect(volume);o.start(t);o.stop(t+d)}
+function grosse(t){const o=audio.createOscillator(),g=audio.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(volume);o.start(t);o.stop(t+.3)}
+function souffle(t,d,v,freq){const n=audio.createBufferSource(),g=audio.createGain(),f=audio.createBiquadFilter();n.buffer=bruit;f.type="highpass";f.frequency.value=freq;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(f).connect(g).connect(volume);n.start(t);n.stop(t+d)}
+function jouer(){while(prochain<audio.currentTime+.3){const c=pas%16,a=accords[Math.floor(pas/16)%4];
+  if(c===0)a.forEach((m,i)=>note(m,prochain+i*.025,2.6,.09));
+  if(c===10)a.forEach(m=>note(m,prochain,1,.05));
+  if(c===0||c===7||c===10){grosse(prochain);note(a[0]-12,prochain,.6,.2,"sine")}
+  if(c===4||c===12)souffle(prochain,.16,.1,1500);
+  if(c%2===0)souffle(prochain,.04,.035,7000);
+  const m=air[(pas+(Math.floor(pas/32)%2)*2)%16];if(m)note(m,prochain,.9,.07,"sine");
+  prochain+=c%2?.17:.22;pas++}}
+function lancer(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio=new A();volume=audio.createGain();volume.gain.value=.6;volume.connect(audio.destination);bruit=audio.createBuffer(1,audio.sampleRate/2,audio.sampleRate);const d=bruit.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;prochain=audio.currentTime+.1;setInterval(jouer,100);$("son").hidden=false}
+$("son").onclick=()=>{coupe=!coupe;coupe?audio.suspend():audio.resume();$("son").textContent=coupe?"♪ Musique":"♪ Couper"};
+
+$("entrer").onclick=()=>{if(!audio)lancer();voir("etapeCoeur")};
+$("coeur").onclick=()=>{voir("lettre");for(let i=0;i<20;i++){const s=document.createElement("span");s.className="vole";s.textContent="♥";s.style.left=Math.random()*92+"vw";s.style.animationDelay=Math.random()+"s";document.body.append(s);setTimeout(()=>s.remove(),4500)}};
+$("fermer").onclick=()=>voir("accueil");
 </script>
 </body>
 </html>
