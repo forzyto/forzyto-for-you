@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pour toi</title>
+<meta name="claude:search" content="Une petite page surprise en français : on touche un cœur pour ouvrir une lettre manuscrite.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap">
+<style>
+/* Fond presque noir, un cœur, puis une feuille de papier à lettres */
+:root{--nuit:#0c0b0d;--creme:#e9dcc3;--encre:#2b211c;--rouge:#b3263b;--ligne:rgba(92,70,45,.22);--marge:rgba(179,38,59,.45);color-scheme:dark}
+html,body{height:100%}
+body{background:var(--nuit);color:var(--creme);font:500 1.35rem/1.4 Caveat,cursive;display:flex;overflow:auto}
+main{margin:auto;width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;gap:20px;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+#coeur{background:none;border:0;cursor:pointer;color:var(--rouge);font-size:150px;line-height:1;padding:0 20px;animation:bat 1.4s ease-in-out infinite}
+#coeur:focus-visible{outline:3px solid var(--creme);border-radius:20px}
+@keyframes bat{15%{transform:scale(1.12)}30%{transform:scale(1)}}
+#invite{margin:0}
+article{width:100%;box-sizing:border-box;color:var(--encre);border-radius:3px;padding:44px 22px 36px 46px;box-shadow:0 18px 40px #000,inset 0 0 50px rgba(120,86,45,.28);
+background:linear-gradient(90deg,transparent 32px,var(--marge) 32px,var(--marge) 33px,transparent 33px),var(--creme);animation:deplie .9s ease-out}
+@keyframes deplie{from{transform:translateY(30px) scaleY(.1);opacity:0}}
+#mot{margin:0;white-space:pre-line;overflow-wrap:anywhere;font-size:1.7rem;line-height:36px;background:repeating-linear-gradient(transparent 0 35px,var(--ligne) 35px 36px)}
+.vole{position:fixed;bottom:-40px;font-size:28px;color:var(--rouge);pointer-events:none;animation:monte 3s ease-in forwards}
+@keyframes monte{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#coeur,article{animation:none}.vole{display:none}}
+</style>
+
+<main>
+  <button id="coeur" aria-label="Ouvrir la lettre">♥</button>
+  <p id="invite">Touche le cœur</p>
+  <article id="carte" hidden aria-live="polite"><p id="mot"></p></article>
+</main>
+
+<script>
+// ===== LE MOT DU JOUR =====
+const MOT = "Coucou,\n\nVoilà, j'ai développé un site internet pour pouvoir te parler sans t'envoyer de message (c'est pas de la triche, j'utilise seulement les règles hihi).\n\nJe pense beaucoup à toi, mais les journées sont longues et très éprouvantes.\n\nJe vais mettre le site à jour pour que tu puisses y aller souvent et voir ce que j'écris hihi.\n\nEn tout cas, passe une bonne nuit pour ce soir.";
+// ==========================
+const coeur=document.getElementById("coeur"),carte=document.getElementById("carte");
+document.getElementById("mot").textContent=MOT;
+coeur.onclick=()=>{
+  coeur.hidden=true;document.getElementById("invite").hidden=true;carte.hidden=false;
+  for(let i=0;i<20;i++){const s=document.createElement("span");s.className="vole";s.textContent="♥";s.style.left=Math.random()*92+"vw";s.style.animationDelay=Math.random()+"s";document.body.append(s);setTimeout(()=>s.remove(),4500)}
+};
+</script>
+
+</body></html>
